@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DevOps 3-Tier App</title>
+</head>
+
+<body style="font-family: sans-serif; text-align: center; margin-top: 50px;">
+    <h1>3-Tier Docker Production Demo</h1>
+    <h2 id="count">Loading visits from PostgreSQL...</h2>
+    <script>
+        fetch('/api/visits')
+            .then(res => res.json())
+            .then(data => document.getElementById('count').innerText = `Total DB Visits: ${data.total_visits}`)
+            .catch(err => document.getElementById('count').innerText = 'API Connection Failed');
+    </script>
+</body>
+
+</html>
